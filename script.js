@@ -46,4 +46,3 @@ if (clockTime && clockHands.hour && clockHands.minute && clockHands.second) {
   updateClock();
   window.setInterval(updateClock, 1000);
 }
-function toggleDarkMode() {
