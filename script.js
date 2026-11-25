@@ -1,6 +1,7 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const mainNav = document.querySelector("#main-nav");
 const currentYear = document.querySelector("#current-year");
+const themeToggle = document.querySelector("#theme-toggle");
 const clockTime = document.querySelector("#clock-time");
 const clockHands = {
   hour: document.querySelector(".clock-hour"),
@@ -27,6 +28,27 @@ if (menuToggle && mainNav) {
 
 if (currentYear) {
   currentYear.textContent = new Date().getFullYear();
+}
+
+if (themeToggle) {
+  const themeIcon = themeToggle.querySelector(".theme-icon");
+  const themeLabel = themeToggle.querySelector(".theme-label");
+
+  themeToggle.addEventListener("click", () => {
+    const isDark = document.body.dataset.theme === "dark";
+    const nextTheme = isDark ? "light" : "dark";
+    document.body.dataset.theme = nextTheme;
+    themeToggle.setAttribute("aria-pressed", String(nextTheme === "dark"));
+    themeToggle.setAttribute(
+      "aria-label",
+      nextTheme === "dark" ? "Cambiar al tema claro" : "Cambiar al tema oscuro",
+    );
+
+    if (themeIcon && themeLabel) {
+      themeIcon.textContent = nextTheme === "dark" ? "☀" : "☾";
+      themeLabel.textContent = nextTheme === "dark" ? "Claro" : "Oscuro";
+    }
+  });
 }
 
 if (clockTime && clockHands.hour && clockHands.minute && clockHands.second) {
