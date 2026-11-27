@@ -25,6 +25,13 @@
   --service-number: #92928b;
   --clock-minute: #52671a;
   --clock-second: #bf6575;
+  --footer-bg: #171717;
+  --footer-ink: #f7f6f2;
+  --footer-muted: #b5b4ab;
+  --footer-line: rgba(247, 246, 242, 0.2);
+  --footer-accent: #d6f36a;
+  --footer-pink: #f6a8b7;
+  --footer-button-ink: #171717;
   font-family: "DM Sans", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -55,6 +62,13 @@ body[data-theme="dark"] {
   --service-number: #aaa99f;
   --clock-minute: #c4e65a;
   --clock-second: #f6a8b7;
+  --footer-bg: #10120e;
+  --footer-ink: #f3f1e8;
+  --footer-muted: #b5b4ab;
+  --footer-line: rgba(243, 241, 232, 0.2);
+  --footer-accent: #c4e65a;
+  --footer-pink: #f6a8b7;
+  --footer-button-ink: #171717;
 }
 
 * {
@@ -77,8 +91,7 @@ a {
   text-decoration: none;
 }
 
-.site-header,
-.site-footer {
+.site-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -113,14 +126,19 @@ a {
 
 .main-nav a,
 .text-link,
-.site-footer a:last-child {
+.footer-nav a,
+.footer-email {
   transition: opacity 160ms ease;
 }
 
 .main-nav a:hover,
 .text-link:hover,
-.site-footer a:last-child:hover {
+.footer-nav a:hover {
   opacity: 0.62;
+}
+
+.footer-email:hover {
+  transform: translateY(-2px);
 }
 
 .nav-cta span {
@@ -466,20 +484,109 @@ h2 {
 }
 
 .site-footer {
-  min-height: 91px;
-  padding-top: 20px;
-  padding-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  padding: 0 7.2%;
+  background: var(--footer-bg);
+  color: var(--footer-ink);
+}
+
+.footer-cta {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 40px;
+  min-height: 365px;
+  padding: 82px 0 76px;
+  border-bottom: 1px solid var(--footer-line);
+}
+
+.footer-cta .eyebrow {
+  margin-bottom: 24px;
+  color: var(--footer-accent);
+}
+
+.footer-cta h2 {
+  margin: 0;
+  font-size: clamp(44px, 7.2vw, 88px);
+  font-weight: 500;
+  letter-spacing: -0.085em;
+  line-height: 0.96;
+}
+
+.footer-cta h2 span {
+  color: var(--footer-accent);
+}
+
+.footer-contact {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 8px;
+}
+
+.footer-email {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  min-width: 190px;
+  padding: 17px 20px;
+  background: var(--footer-accent);
+  color: var(--footer-button-ink);
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform 160ms ease;
+}
+
+.footer-email span {
+  font-size: 16px;
+}
+
+.footer-contact p {
+  margin: 12px 0 0;
+  color: var(--footer-muted);
+  font-size: 11px;
+}
+
+.footer-sparkle {
+  position: absolute;
+  top: 39px;
+  right: 2%;
+  color: var(--footer-pink);
+  font-size: 33px;
+  line-height: 1;
+}
+
+.footer-bottom {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 28px;
+  padding: 26px 0 30px;
 }
 
 .site-footer .brand {
+  width: fit-content;
   font-size: 23px;
 }
 
-.site-footer p,
-.site-footer a:last-child {
-  margin: 0;
-  color: var(--muted);
+.site-footer .brand span {
+  color: var(--footer-accent);
+}
+
+.footer-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 32px);
   font-size: 11px;
+}
+
+.footer-meta {
+  margin: 0;
+  color: var(--footer-muted);
+  font-size: 10px;
+  text-align: right;
 }
 
 .clock-widget {
@@ -570,6 +677,38 @@ h2 {
   .site-footer {
     padding-right: 6%;
     padding-left: 6%;
+  }
+
+  .footer-cta {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 34px;
+    min-height: 0;
+    padding: 68px 0 54px;
+  }
+
+  .footer-cta h2 {
+    font-size: clamp(44px, 8.5vw, 66px);
+  }
+
+  .footer-sparkle {
+    top: 29px;
+    right: 1%;
+    font-size: 28px;
+  }
+
+  .footer-contact {
+    padding-bottom: 0;
+  }
+
+  .footer-bottom {
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+  }
+
+  .footer-meta {
+    grid-column: 1 / -1;
+    text-align: left;
   }
 
   .site-header {
@@ -680,14 +819,35 @@ h2 {
 }
 
 @media (max-width: 430px) {
-  .site-footer {
-    flex-wrap: wrap;
-    gap: 12px;
+  .footer-cta {
+    gap: 29px;
+    padding-top: 60px;
+    padding-bottom: 44px;
   }
 
-  .site-footer p {
-    order: 1;
-    width: 100%;
+  .footer-cta h2 {
+    font-size: clamp(39px, 10.5vw, 48px);
+  }
+
+  .footer-sparkle {
+    top: 25px;
+    font-size: 24px;
+  }
+
+  .footer-bottom {
+    grid-template-columns: 1fr;
+    gap: 19px;
+    padding-top: 23px;
+    padding-bottom: 26px;
+  }
+
+  .footer-nav {
+    flex-wrap: wrap;
+    gap: 13px 20px;
+  }
+
+  .footer-meta {
+    grid-column: auto;
   }
 }
 
